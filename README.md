@@ -13,6 +13,7 @@ The same $h$ is used in all three decompositions. The predicates are `GN25.Fixed
 ## Results
 
 * **For every even input in the problem**, `GN25.Sieve.fourteen` in [Universal.lean](Universal.lean) gives at least **14 distinct tuples** $(h,a,b,c)$ satisfying the step bounds, endpoint inequality, primality of the three initial terms and the square identity. The three complements are pairwise distinct, at least 45 and coprime to $2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23$. They may be composite. Steps may repeat among the 14 tuples.
+* **Exact minimum midpoint.** [Sharp.lean](Sharp.lean) proves `GN25.Peak.sharp`. For $n=227572619234$, the smallest possible $b$ across all eight steps is **4534021**, strictly greater than $2^{22}$. Equality occurs with $h=3$ and $(a,b,c)=(3325831,4534021,5482111)$. The complements are $227569293403,227568085231,227567137159$. The proof covers both orders of the endpoints and all $0<v<u<2130$ relevant to a smaller midpoint. It uses only the implication from primality to passing the rejection filters.
 * `GN25.Short.every_pair_fails` proves that for **any** two fixed steps in the permitted range, there is an even $n$ between 262144 and 293794 with a solution, for which both chosen steps fail. Hence any fixed set of steps that could suffice for the full problem must contain at least three members.
 * `GN25.Short.exactly_last_four` proves that the complete set of admissible steps for $n=284156$ is **5, 6, 7, 8**. For example, $h=5$ admits $(a,b,c)=(73,4057,5737)$.
 * `GN25.Rough.sharp37`, `sharp43a` and `sharp43b` give sharp bounds for three particular inputs in the relaxation below.
@@ -47,14 +48,15 @@ Use Lean 4.36.0 and the Mathlib revision pinned in [lakefile.toml](lakefile.toml
 ```sh
 lake update
 lake exe cache get
-lake env lean -j 4 GN25.lean
+lake build GN25
 lake env lean -j 4 Universal.lean
+lake env lean -j 4 Sharp.lean
 ```
 
 Allow several minutes for the kernel evaluations. The axiom reports should only reference subsets of `propext`, `Classical.choice` and `Quot.sound`. The source uses kernel reduction for finite computation. It requires no local search data, binaries from this repository or additional axioms.
 
 ## 中文摘要
 
-原题仍待解决。对每个不小于 262144 的偶数，已证明至少有 14 个不同的步长与首项组合，满足三个首项均为素数、两端不同及平方关系。对应的三个余项互异、至少为 45，且都不含 23 以内的素因子。步长可以重复，余项仍可能是合数。
+原题仍待解决。对 227572619234，Lean 证明八种步长中可行中项的最小值恰为 4534021，超过 2 的 22 次方。对每个不小于 262144 的偶数，已证明至少有 14 个不同的步长与首项组合，满足三个首项均为素数、两端不同及平方关系。对应的三个余项互异、至少为 45，且都不含 23 以内的素因子。步长可以重复，余项仍可能是合数。
 
 对允许的八个步长，任意固定选两个，总有一个原题有解的偶数使这两个步长都失败。特别地，284156 的可行步长恰为 5、6、7、8。另有三个指定输入的余项最小素因子精确界和十二组大数实例。所有结论的作用范围以各文件中的 Lean 定理为准。欢迎复查参数化、两个方向的穷举和素性证书。
